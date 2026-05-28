@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>조직도 및 일정 관리 대시보드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (Noto Sans KR & Pretendard) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-md shadow-indigo-100">
+          <i class="fa-solid fa-sitemap text-xl"></i>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold tracking-tight text-slate-900">팀 조직 관리 & 일정</h1>
+          <p class="text-xs text-slate-500">image_d73d49.jpg 분석 데이터 기반 대시보드</p>
+        </div>
+      </div>
+      <!-- Fast Navigation Tabs -->
+      <nav class="flex bg-slate-100 p-1 rounded-lg text-sm font-medium">
+        <a href="#org-chart" class="px-4 py-1.5 rounded-md text-slate-700 hover:text-slate-900 transition-colors">조직도</a>
+        <a href="#recruitment" class="px-4 py-1.5 rounded-md text-slate-700 hover:text-slate-900 transition-colors">리쿠르팅</a>
+        <a href="#schedule" class="px-4 py-1.5 rounded-md text-slate-700 hover:text-slate-900 transition-colors">일정</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- Section 1: Visual Org Chart -->
+    <section id="org-chart" class="scroll-mt-24">
+      <div class="mb-6 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
+            조직 구조 및 업무 분담
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">팀의 구조와 구성원별 세부 담당 업무입니다.</p>
+        </div>
+        <span class="text-xs bg-indigo-50 text-indigo-700 font-semibold px-2.5 py-1 rounded-full">총 5개 부서/역할</span>
+      </div>
+
+      <!-- Tree Chart Representation for Desktop, Beautiful Cards for Mobile -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+        
+        <!-- Leader (총괄) -->
+        <div class="flex flex-col items-center mb-8">
+          <div class="bg-gradient-to-r from-indigo-600 to-indigo-700 text-white px-8 py-4 rounded-2xl shadow-lg shadow-indigo-100 text-center max-w-xs w-full border border-indigo-500/10 hover:scale-105 transition-transform duration-300">
+            <span class="text-xs font-semibold tracking-wider text-indigo-200 uppercase block mb-1">총괄</span>
+            <h3 class="text-lg font-bold">신소명</h3>
+          </div>
+          <!-- Connection Line -->
+          <div class="w-0.5 h-8 bg-slate-200 my-1"></div>
+          <div class="h-0.5 bg-slate-200 w-full max-w-5xl hidden md:block"></div>
+        </div>
+
+        <!-- Sub-Teams (Grid Layout) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 relative">
+          
+          <!-- 회계 Card -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-md">회계</span>
+                <i class="fa-solid fa-wallet text-emerald-500"></i>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 mb-4">송병규</h4>
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">담당 업무</span>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                    <span>통역 섭외</span>
+                  </li>
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-check text-emerald-500 mt-0.5"></i>
+                    <span>회계</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 본부 Card -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-indigo-50 text-indigo-700 rounded-md">본부</span>
+                <i class="fa-solid fa-building text-indigo-500"></i>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 mb-4">신소명, 박서진</h4>
+              <div class="space-y-3">
+                <span class="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">인원별 업무</span>
+                <div class="space-y-2 text-xs">
+                  <div class="p-2 bg-white rounded-lg border border-slate-100">
+                    <span class="font-semibold text-slate-800">신소명</span>
+                    <p class="text-slate-600 mt-0.5">목사님 담당</p>
+                  </div>
+                  <div class="p-2 bg-white rounded-lg border border-slate-100">
+                    <span class="font-semibold text-slate-800">박서진</span>
+                    <ul class="text-slate-600 list-disc list-inside mt-0.5 space-y-0.5">
+                      <li>미디어팀 담당</li>
+                      <li>조명팀 담당</li>
+                      <li>장소 담당</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 예배 Card -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 hover:border-indigo-200 hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-violet-50 text-violet-700 rounded-md">예배</span>
+                <i class="fa-solid fa-guitar text-violet-500"></i>
+              </div>
+              <h4 class="text-base font-bold text-slate-900 mb-4">김강휘</h4>
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">담당 업무</span>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-check text-violet-500 mt-0.5"></i>
+                    <span>찬양팀 담당</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 홍보 Card -->
+          <div class="bg-slate-50 border border-amber-200 rounded-xl p-4 hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute top-0 right-0 bg-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-bl-lg">
+              리쿠르팅중
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-amber-50 text-amber-700 rounded-md">홍보</span>
+                <i class="fa-solid fa-bullhorn text-amber-500"></i>
+              </div>
+              <h4 class="text-base font-bold text-slate-400 italic mb-4">미정 (지원 필요)</h4>
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">담당 업무</span>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-circle-dot text-amber-500 mt-1 text-[8px]"></i>
+                    <span>홍보 담당</span>
+                  </li>
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-circle-dot text-amber-500 mt-1 text-[8px]"></i>
+                    <span>자체 제작물 담당</span>
+                  </li>
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-circle-dot text-amber-500 mt-1 text-[8px]"></i>
+                    <span>촬영팀 담당</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 중보 Card -->
+          <div class="bg-slate-50 border border-amber-200 rounded-xl p-4 hover:shadow-md transition-all duration-300 flex flex-col justify-between relative overflow-hidden group">
+            <div class="absolute top-0 right-0 bg-amber-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-bl-lg">
+              리쿠르팅중
+            </div>
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold px-2.5 py-1 bg-amber-50 text-amber-700 rounded-md">중보</span>
+                <i class="fa-solid fa-hands-praying text-amber-500"></i>
+              </div>
+              <h4 class="text-base font-bold text-slate-400 italic mb-4">미정 (지원 필요)</h4>
+              <div class="space-y-2">
+                <span class="text-[11px] font-bold text-slate-400 block uppercase tracking-wider">담당 업무</span>
+                <ul class="space-y-1.5 text-xs text-slate-600">
+                  <li class="flex items-start gap-1.5">
+                    <i class="fa-solid fa-circle-dot text-amber-500 mt-1 text-[8px]"></i>
+                    <span>26학번 기도회 팀과 중보기도 담당</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 & 3 Dual Column Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      
+      <!-- Section 2: Recruiting Plans (Left) -->
+      <section id="recruitment" class="lg:col-span-7 scroll-mt-24">
+        <div class="mb-6">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
+            학기별 리쿠르팅 인원 계획
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">1학기 및 2학기에 선발할 상세 모집 정원표입니다.</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 1학기 리쿠르팅 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-indigo-500"></div>
+            <div class="flex items-center justify-between mb-4 pl-2">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 rounded text-xs">1학기</span>
+                모집 요강
+              </h3>
+              <span class="text-xs text-slate-400 font-medium">총 8명 모집</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pl-2">
+              <!-- 홍보팀 모집 -->
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <span class="text-xs font-bold text-slate-800 block mb-2.5 pb-1.5 border-b border-slate-200">홍보</span>
+                <ul class="space-y-2 text-xs text-slate-600">
+                  <li class="flex items-center justify-between">
+                    <span>디렉터</span>
+                    <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-200 text-indigo-600">1명</span>
+                  </li>
+                  <li class="flex items-center justify-between">
+                    <span>부원</span>
+                    <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-200 text-indigo-600">1명</span>
+                  </li>
+                  <li class="flex flex-col gap-1">
+                    <div class="flex items-center justify-between">
+                      <span>촬영팀</span>
+                      <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-200 text-indigo-600">4명</span>
+                    </div>
+                    <span class="text-[10px] text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded-md flex items-center gap-1">
+                      <i class="fa-solid fa-circle-info"></i> 단, 자기 카메라 있어야함
+                    </span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- 회계팀 모집 -->
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col">
+                <span class="text-xs font-bold text-slate-800 block mb-2.5 pb-1.5 border-b border-slate-200">회계</span>
+                <ul class="space-y-2 text-xs text-slate-600 flex-grow">
+                  <li class="flex items-center justify-between">
+                    <span>통역</span>
+                    <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-200 text-indigo-600">1명</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- 중보팀 모집 -->
+              <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 flex flex-col">
+                <span class="text-xs font-bold text-slate-800 block mb-2.5 pb-1.5 border-b border-slate-200">중보</span>
+                <ul class="space-y-2 text-xs text-slate-600 flex-grow">
+                  <li class="flex items-center justify-between">
+                    <span>디렉터</span>
+                    <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-200 text-indigo-600">1명</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2학기 리쿠르팅 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-sky-500"></div>
+            <div class="flex items-center justify-between mb-4 pl-2">
+              <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                <span class="px-2 py-0.5 bg-sky-50 text-sky-700 rounded text-xs">2학기</span>
+                모집 요강
+              </h3>
+              <span class="text-xs text-slate-400 font-medium">총 10명 모집</span>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 pl-2 mx-2">
+              <span class="text-xs font-bold text-slate-800 block mb-3 pb-2 border-b border-slate-200">찬양팀</span>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">리더</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">남자싱어</span>
+                  <span class="font-bold text-indigo-600">2명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">여자싱어</span>
+                  <span class="font-bold text-indigo-600">2명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">메인건반</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">세컨건반</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">일렉</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">베이스</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+                <div class="bg-white p-2.5 rounded-lg border border-slate-100 flex flex-col items-center">
+                  <span class="text-slate-500 mb-1">드럼</span>
+                  <span class="font-bold text-indigo-600">1명</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Timeline Schedule (Right) -->
+      <section id="schedule" class="lg:col-span-5 scroll-mt-24">
+        <div class="mb-6">
+          <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-indigo-600 rounded-full"></span>
+            전체 업무 타임라인
+          </h2>
+          <p class="text-xs text-slate-500 mt-1">각 일정에 맞춰 체계적으로 진행되는 타임라인입니다.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+          <!-- Timeline Vertical Layout -->
+          <div class="relative border-l-2 border-slate-100 pl-4 space-y-6 my-2 ml-2">
+            
+            <!-- Timeline Item 1 -->
+            <div class="relative">
+              <!-- Bullet -->
+              <span class="absolute -left-[23px] top-1.5 bg-emerald-500 w-2.5 h-2.5 rounded-full ring-4 ring-emerald-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">05.29</span>
+                <span class="text-[10px] text-slate-400 font-medium">기반 확립</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">보직 확정</p>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-indigo-500 w-2.5 h-2.5 rounded-full ring-4 ring-indigo-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">05.30 ~ 05.31</span>
+                <span class="text-[10px] text-slate-400 font-medium">기획 단계</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">집회 주제 및 이름 확정</p>
+            </div>
+
+            <!-- Timeline Item 3 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-indigo-500 w-2.5 h-2.5 rounded-full ring-4 ring-indigo-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">05.31</span>
+                <span class="text-[10px] text-slate-400 font-medium">리쿠르팅 시작</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">리쿠르팅 공식 공지</p>
+            </div>
+
+            <!-- Timeline Item 4 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-indigo-500 w-2.5 h-2.5 rounded-full ring-4 ring-indigo-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">05.31 ~ 06.05</span>
+                <span class="text-[10px] text-slate-400 font-medium">리쿠르팅 진행</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">지원자 서류 접수 (리쿠르팅)</p>
+            </div>
+
+            <!-- Timeline Item 5 (Due Date) -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-amber-500 w-2.5 h-2.5 rounded-full ring-4 ring-amber-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded">~ 06.03</span>
+                <span class="text-[10px] text-rose-500 font-bold bg-rose-50 px-1.5 py-0.5 rounded">데드라인</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">통역사 구하기 완료 기한</p>
+            </div>
+
+            <!-- Timeline Item 6 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-indigo-500 w-2.5 h-2.5 rounded-full ring-4 ring-indigo-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded">06.01 ~ 06.10</span>
+                <span class="text-[10px] text-slate-400 font-medium">평가 단계</span>
+              </div>
+              <p class="text-sm font-semibold text-slate-800">지원자 인터뷰/면접 진행</p>
+            </div>
+
+            <!-- Timeline Item 7 -->
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 bg-violet-600 w-2.5 h-2.5 rounded-full ring-4 ring-violet-100"></span>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-bold text-violet-600 bg-violet-50 px-2 py-0.5 rounded">06.11</span>
+                <span class="text-[10px] text-slate-500 font-bold bg-slate-100 px-1.5 py-0.5 rounded">최종 완료</span>
+              </div>
+              <p class="text-sm font-bold text-slate-900">최종 멤버 확정</p>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12 text-center text-xs text-slate-400">
+    <div class="max-w-7xl mx-auto px-4">
+      <p>© 2026 집회 기획단 관리 대시보드. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
